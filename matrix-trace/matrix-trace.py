@@ -1,13 +1,13 @@
 import numpy as np
 
-def matrix_trace(A):
+def matrix_trace(A: list) -> float:
     """
-    Compute the trace of a square matrix (sum of diagonal elements).
+    Returns the trace as a float.
     """
     # Write code here
-    A = np.array(A)
-    
-    n = A.shape[0]
-    idx = np.arange(n)
-    
-    return A[idx, idx].sum()
+    m, trace = len(A), 0
+
+    for i in range(m):
+        trace += A[i][i]
+
+    return trace
