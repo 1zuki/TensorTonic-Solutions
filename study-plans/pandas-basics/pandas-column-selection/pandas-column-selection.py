@@ -8,5 +8,5 @@ def select_column(data: dict, column: str) -> dict:
 
     return {
         "values": df[column].tolist(),
-        "length": len(df[column].tolist())
+        "length": len(df[column])
     }
