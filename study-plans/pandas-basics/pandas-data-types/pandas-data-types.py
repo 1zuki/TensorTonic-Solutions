@@ -4,10 +4,11 @@ def data_types_overview(data: dict) -> dict:
     """
     Returns a dictionary with dtypes, type_counts, and num_columns.
     """
-    df=pd.DataFrame(data)
-    d={}
-    d["dtypes"]=df.dtypes.astype(str).to_dict()
-    d["type_counts"]=df.dtypes.astype(str).value_counts().to_dict()
-    d["num_columns"]=len(df.columns)
-    return d
-    pass
+    df = pd.DataFrame(data)
+    dtps = df.dtypes.astype(str)
+    
+    return {
+        "dtypes": dtps.to_dict(),
+        "type_counts": dtps.value_counts().to_dict(),
+        "num_columns": df.shape[1]
+    }
