@@ -1,4 +1,3 @@
--- Returns: name, salary.
 SELECT name, salary
 FROM employees
-WHERE salary > 70000 AND department IN ('Engineering', 'Marketing');
+WHERE (department = 'Engineering' OR department = 'Marketing') AND SALARY > 70000

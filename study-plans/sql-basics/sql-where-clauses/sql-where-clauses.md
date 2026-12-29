@@ -1,54 +1,17 @@
-## The WHERE Clause
+# Deciding which rows qualify
 
-WHERE filters rows before they reach the result set. Only rows that satisfy the condition are returned.
+A library sends reminders for overdue books that are still on loan. For each loan, two questions matter. Has the due date passed? Is the book still out? Only a loan that meets both conditions needs a reminder.
 
-```sql
-SELECT * FROM employees WHERE department = 'Engineering';
-```
+## Combining conditions
 
-### Comparison Operators
+Suppose paperbacks and hardcovers are eligible, and every book must be overdue. The two formats are alternatives. The date requirement applies to both. A hardcover due tomorrow should fail the date check even though its format qualifies.
 
-Standard operators work on numbers, strings, and dates:
+Grouping the alternatives makes the rule clear. Without that grouping, one format can accidentally qualify regardless of its due date.
 
-| Operator | Meaning |
-|----------|---------|
-| = | Equal |
-| <> or != | Not equal |
-| <, > | Less / greater than |
-| <=, >= | Less / greater than or equal |
+## Checking the boundary
 
-### Combining Conditions
+If a reminder goes out after seven days, a book overdue by exactly seven days still waits. A rule of at least seven days includes it. Testing the boundary itself is often more informative than testing a much larger value.
 
-- AND - both conditions must be true
-- OR - at least one condition must be true
-- NOT - negates a condition
+## Unknown values
 
-AND binds tighter than OR. Use parentheses to control evaluation order:
-
-```sql
-WHERE (status = 'active' OR status = 'pending') AND age > 18
-```
-
-### IN, BETWEEN, LIKE
-
-- IN (v1, v2, v3) - matches any value in the list. Cleaner than chaining multiple ORs.
-- BETWEEN low AND high - inclusive range check. Equivalent to col >= low AND col <= high.
-- LIKE - pattern matching. % matches zero or more characters, _ matches exactly one.
-
-```sql
-WHERE name LIKE 'A%'      -- starts with A
-WHERE name LIKE '%son'     -- ends with son
-WHERE name LIKE '_a%'      -- second character is a
-```
-
-### NULL Checks
-
-NULL represents missing data. You cannot use = or <> with NULL - they always return unknown. Use IS NULL or IS NOT NULL instead:
-
-```sql
-WHERE email IS NOT NULL
-```
-
-### Execution Order
-
-WHERE filters rows before the final result is selected, so it can use columns absent from the output. DuckDB also permits non-aggregate SELECT aliases in WHERE.
+A missing due date leaves the date comparison unknown. A filter keeps only rows for which the whole condition is true. The due date can decide whether a row qualifies even if the report shows only the borrower and title.
